@@ -67,14 +67,14 @@ body {
   filter: drop-shadow(0 0 18px rgba(255,220,130,.8));
 }
 .kelir .boss-figure {
-  position: absolute; left: 50%; bottom: 2px; height: 404px;
+  position: absolute; left: 58%; bottom: 2px; height: 424px;
   transform: translateX(-50%);
   filter: drop-shadow(0 14px 10px rgba(60, 30, 0, .45));
   transition: transform .18s, filter .18s;
 }
 .kelir .boss-figure.hit { transform: translateX(-50%) translateY(6px) scale(.985); filter: brightness(1.7) drop-shadow(0 0 26px #fff); }
 .kelir .hero-figure {
-  position: absolute; left: 18px; bottom: 2px; height: 318px;
+  position: absolute; left: 6px; bottom: 2px; height: 356px;
   transform: scaleX(-1); opacity: .95;
   filter: drop-shadow(0 12px 8px rgba(60, 30, 0, .4));
 }
@@ -201,7 +201,7 @@ body {
 
 /* ---------- hand of cards ---------- */
 .hand {
-  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
   display: flex; justify-content: center; z-index: 25; height: 214px;
   align-items: flex-end; padding: 0 60px;
 }
@@ -297,7 +297,7 @@ body {
 .cover-banner {
   position: absolute; left: 0; right: 0; top: 22px; z-index: 40; text-align: center; pointer-events: none;
 }
-.cover-banner .game-title { font-size: 80px; }
+.cover-banner .game-title { font-size: 72px; }
 .hook-ribbon {
   display: inline-block; margin-top: 4px; padding: 8px 34px; border-radius: 999px;
   background: linear-gradient(90deg, #7e1d10, #e8452c, #7e1d10);
@@ -402,13 +402,22 @@ body {
 .path-link { width: 92px; height: 8px; flex: none; border-radius: 4px; z-index: 1;
   background: repeating-linear-gradient(90deg, #f5c542 0 14px, transparent 14px 26px); opacity: .75; }
 .collection-grid {
-  position: absolute; left: 50%; top: 150px; transform: translateX(-50%);
-  display: grid; grid-template-columns: repeat(8, 138px); gap: 16px 14px; z-index: 12;
+  position: absolute; left: 50%; top: 146px; transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(8, 140px); gap: 12px 13px; z-index: 12;
 }
-.collection-grid .card { width: 138px; height: 196px; margin: 0; cursor: default; }
-.collection-grid .card .cname { font-size: 16.5px; min-height: 34px; }
+.collection-grid .card { width: 140px; height: 196px; margin: 0; cursor: default; transform: scale(.92); }
+.collection-grid .card .cname { font-size: 15px; min-height: 34px; padding: 0 16px; }
 .collection-grid .card .art { height: 66px; } .collection-grid .card .art .suit-icon { height: 62px; }
 .collection-grid .card .ctext { font-size: 12.5px; }
+.cover-plates { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+.cover-plates .pill { font-size: 18px; padding: 6px 18px; }
+.cover-plates .enemy-name { border-color: #e8452c; color: #ffd166; font-family: "Game Bubble", "Titan One", sans-serif; letter-spacing: 1px; }
+.mode-strip {
+  position: absolute; left: 50%; top: 350px; transform: translateX(-50%); z-index: 14;
+  padding: 7px 26px; border-radius: 999px; font-size: 17px; letter-spacing: .6px; white-space: nowrap;
+  background: rgba(20,8,48,.9); border: 2px solid #ffd166; color: #ffe9a8;
+  box-shadow: 0 10px 24px rgba(0,0,0,.55);
+}
 .suit-legend { position: absolute; left: 0; right: 0; top: 104px; display: flex; justify-content: center; gap: 12px; z-index: 13; }
 .suit-chip { padding: 6px 18px; border-radius: 999px; font-size: 15.5px; border: 2px solid; background: rgba(20,8,48,.88); }
 .puzzle-list { display: grid; grid-template-columns: repeat(3, 300px); gap: 18px; margin-top: 26px; }

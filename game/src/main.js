@@ -167,9 +167,14 @@ function showMap() {
 
 function startCampaignDuel(idx) {
   const c = G.campaign, node = CAMPAIGN_FLAT[idx];
+  const first = idx === 0;
+  const opening = ["kris-2", "per-1", "saj-2", "gam-1", "kris-1"];
+  const rest = [...c.deck];
+  if (first) for (const id of opening) rest.splice(rest.indexOf(id), 1);
   G.duel = newDuel({
     mode: "campaign", enemy: node.enemy, seed: SEED + idx * 131 + c.deck.length,
-    deck: c.deck, playerHp: c.hp, playerMax: c.maxHp, score: c.score,
+    deck: first ? rest : c.deck, playerHp: c.hp, playerMax: c.maxHp, score: c.score,
+    ...(first ? { hand: opening, intents: [6, 4, 5] } : {}),
   });
   G.duel.nodeIdx = idx;
   G.duel.where = `${node.actName} · ${node.label}`;
@@ -241,13 +246,19 @@ function renderDuel() {
     : G.selected >= 0
       ? `Now tap a glowing lane — watch the block math before you commit.`
       : st.turn === 1 && st.mode === "campaign" && st.nodeIdx === 0
-        ? `The shadow's strikes are face-up. Pick a card, then a lane. Excess power counters!`
+        ? `First duel, perfect math: Wavy Blade 6 ▶ LEFT 6 · Bamboo Screen 4 ▶ CENTER 4 · Coconut 5 ▶ RIGHT 5!`
         : `Turn ${st.turn} · counter <b>${preview.counter}</b> · leak <b>${preview.leak}</b> if you end now`;
   app.innerHTML = `<div class="screen">
     ${kelirHTML(e)}
     ${G.coverBanner ? `<div class="cover-banner">
       <div class="game-title">KELIR DUEL</div>
       <div class="hook-ribbon">Every enemy strike is shown BEFORE you play — block the lanes, counter with the excess!</div>
+      <div class="cover-plates">
+        <span class="pill hp">♥ You ${Math.max(0, st.playerHp)}/${st.playerMax}</span>
+        <span class="pill enemy-name">${e.name} ♥ ${Math.max(0, st.enemyHp)}/${st.enemyMax}</span>
+        <span class="pill energy">◆ Energy ${st.energy}/${st.energyMax}</span>
+        <span class="pill">Act III · Duel 8/8 · FINAL BOSS</span>
+      </div>
     </div>` : `
     ${topbarHTML(st.where || e.name, `
       <span class="pill hp">♥ You ${Math.max(0, st.playerHp)}/${st.playerMax}</span>
@@ -261,7 +272,7 @@ function renderDuel() {
       ${st.armor ? `<div class="armor-chip">🛡 armor absorbs your counter first</div>` : ""}
     </div>`}
     <div class="lanes">${lanes}</div>
-    ${G.coverBanner ? "" : `<div class="hint-line">${hint}</div>`}
+    ${G.coverBanner ? `<div class="mode-strip">⚔ CAMPAIGN 3 ACTS · 8 DUELS &nbsp;·&nbsp; ✦ 6 PUZZLES &nbsp;·&nbsp; ∞ ENDLESS &nbsp;·&nbsp; ▦ 24 CARDS · 4 SUITS</div>` : `<div class="hint-line">${hint}</div>`}
     <div class="pile deck"><b>${st.deck.length}</b>draw</div>
     <div class="pile discard"><b>${st.discard.length}</b>spent</div>
     <div class="hand">${hand}</div>
@@ -597,17 +608,18 @@ function shotState(name) {
     G.campaign = { node: 7, deck: [...STARTER_DECK, "kris-6", "per-5", "gam-3"], hp: 31, maxHp: 40, score: 1240 };
     G.duel = newDuel({
       mode: "campaign", enemy: "batara", seed: SEED, enemyHp: 58,
-      deck: G.campaign.deck, playerHp: 31, playerMax: 40, score: 1240,
-      hand: ["kris-6", "per-2", "gam-3", "saj-4", "kris-3"],
-      intents: [11, 8, 13],
+      deck: G.campaign.deck, playerHp: 24, playerMax: 40, score: 1240,
+      hand: ["per-2", "saj-4", "kris-6", "gam-3", "kris-3"],
+      intents: [9, 6, 10],
     });
     G.duel.nodeIdx = 7;
     G.duel.where = "Act III · The Last Shadow";
-    G.duel.energy = 3;
     G.coverBanner = true;
     G.screen = "duel";
-    playCard(G.duel, 1, 1);           // Bronze Aegis blocks center 8 -> counter shown
-    G.duel.hand = ["gam-3", "saj-4", "kris-6", "kris-3", "per-4"];
+    playCard(G.duel, 0, 1);           // Bronze Aegis 7 vs 6 -> counter 1 shown
+    playCard(G.duel, 0, 2);           // Banana Heart 7 vs 10 -> leak 3, heal queued
+    G.duel.hand = ["gam-3", "kris-3", "kris-6", "per-4", "saj-2"];
+    G.duel.energy = 3;
     G.selected = 2;                    // Heirloom Kris raised, lanes glowing
     renderDuel();
     G.selected = 2;
@@ -655,6 +667,19 @@ function shotState(name) {
     G.duel.hand = ["per-4", "kris-5", "saj-5", "gam-1", "per-2"];
     G.duel.energy = 3;
     renderDuel();
+  } else if (name === "collection") {
+    showCollection();
+  } else if (name === "puzzle") {
+    G.solved = new Set([0, 1, 2]);
+    startPuzzle(5);
+    G.duel.enemyMax = 26;
+    playCard(G.duel, 2, 0);           // Saron Rush: +2 energy, block 4
+    G.duel.energyMax = 5;
+    G.duel.hand = ["kris-6", "per-3", "saj-2", "per-1"];
+    G.selected = 0;
+    renderDuel();
+    document.querySelectorAll(".lane").forEach((l) => l.classList.add("targetable"));
+    document.querySelectorAll(".hand .card")[0]?.classList.add("selected");
   } else if (name === "map") {
     G.campaign = { node: 3, deck: [...STARTER_DECK, "kris-3", "per-3"], hp: 33, maxHp: 40, score: 890 };
     showMap();

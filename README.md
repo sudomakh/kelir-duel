@@ -15,7 +15,7 @@ match a number exactly for a PERFECT bonus, or let a lane leak and pay
 for it in blood. The exact block / leak / counter math is printed on
 every lane before you commit.
 
-![Cover — Batara Kala telegraphs 11 / 8 / 13, Heirloom Kris raised](screenshots/1-cover.jpg)
+![Cover — Batara Kala telegraphs 9 / 6 / 10 face-up, Heirloom Kris raised for the exact block](screenshots/1-cover.jpg)
 
 ## Three modes
 
@@ -33,6 +33,10 @@ guards and lane walls), **Gamelan** (draw, energy, weakening songs),
 **Sajen** (healing offerings and lifesteal). Eight shadow puppets,
 each with telegraphed tricks: armor, healing, curses, card theft,
 enrage — all face-up, all answerable.
+
+![Campaign map — 3 acts, 8 duels, a boss closing every act](screenshots/3-map.jpg)
+
+![The Dalang's Deck — all 24 cards, 4 suits](screenshots/5-collection.jpg)
 
 ## How it plays
 
