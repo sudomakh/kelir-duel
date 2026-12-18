@@ -36,7 +36,7 @@ enrage — all face-up, all answerable.
 
 ![Campaign map — 3 acts, 8 duels, a boss closing every act](screenshots/3-map.jpg)
 
-![The Dalang's Deck — all 24 cards, 4 suits](screenshots/5-collection.jpg)
+![The Dalang's Deck — all 24 cards, 4 suits](screenshots/4-collection.jpg)
 
 ## How it plays
 
